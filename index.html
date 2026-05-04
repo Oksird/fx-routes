@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FX Routes</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">FX<em>.</em>routes</div>
+  <button class="status-pill" onclick="fetchRates()" title="click to refresh">
+    <span class="sdot dot-ld" id="sdot"></span>
+    <span id="smsg">loading…</span>
+  </button>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" onclick="switchTab('compare')">Compare</button>
+  <button class="tab" onclick="switchTab('rates')">Rates</button>
+  <button class="tab" onclick="switchTab('history')">History</button>
+</nav>
+
+<!-- ═══ COMPARE ═══ -->
+<section id="tab-compare" class="panel active">
+  <div class="amt-bar">
+    <input type="number" id="amt" value="1000" step="100" oninput="recalc()">
+    <select id="cur-from" onchange="recalc()">
+      <option value="UAH">UAH</option>
+      <option value="USDT">USDT</option>
+      <option value="USD_C">USD cash</option>
+      <option value="USD_D">USD digital</option>
+      <option value="EUR_D">EUR digital</option>
+      <option value="PLN_D">PLN digital</option>
+      <option value="PLN_C">PLN cash</option>
+    </select>
+    <span class="sep">→</span>
+    <select id="cur-to" onchange="recalc()">
+      <option value="PLN_C">PLN cash</option>
+      <option value="PLN_D">PLN digital</option>
+      <option value="USD_C">USD cash</option>
+      <option value="USD_D">USD digital</option>
+      <option value="UAH">UAH</option>
+      <option value="EUR_D">EUR digital</option>
+      <option value="USDT">USDT</option>
+    </select>
+    <button class="accent" onclick="recalc()" style="margin-left:auto">Find best route</button>
+  </div>
+  <div id="compare-area"></div>
+</section>
+
+<!-- ═══ RATES ═══ -->
+<section id="tab-rates" class="panel">
+
+  <!-- Live ECB rates — prominently shown -->
+  <div class="rates-section">
+    <div class="rates-section-title">
+      Live ECB rates
+      <span class="badge b-green" id="ecb-badge">—</span>
+    </div>
+    <div id="ecb-table"></div>
+  </div>
+
+  <!-- Dynamic P2P + Revolut groups -->
+  <div id="rates-groups"></div>
+
+  <!-- USDT → USD cash: user earns a premium -->
+  <div class="rates-section">
+    <div class="rates-section-title">
+      USDT → USD cash
+      <small>(premium you earn)</small>
+      <span class="badge b-teal">+premium</span>
+    </div>
+    <div class="special-box">
+      <div class="special-row">
+        <span class="prem-label">You receive:</span>
+        <input type="number" id="prem-input" step="0.01" placeholder="e.g. 2.5" style="width:100px">
+        <span class="unit">%</span>
+        <button class="accent sm" onclick="savePremium()">Save</button>
+      </div>
+      <div id="prem-hint" class="rate-hint" style="margin-top:6px">
+        Enter the % you earn — e.g. 2.5 means 1 USDT → 1.025 USD cash
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+    <button class="ghost sm" onclick="resetRates()">Reset overrides</button>
+    <button class="sm" onclick="fetchRates()">↻ Refresh ECB</button>
+  </div>
+  <div class="rate-hint" id="rates-date" style="margin-top:8px"></div>
+
+</section>
+
+<!-- ═══ HISTORY ═══ -->
+<section id="tab-history" class="panel">
+  <div class="row" style="justify-content:space-between;margin-bottom:18px">
+    <div class="sec-label" id="hist-count" style="margin-bottom:0">0 logged</div>
+    <button class="ghost sm" onclick="clearHist()" style="color:var(--red)">Clear all</button>
+  </div>
+  <div id="hist-list"></div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
