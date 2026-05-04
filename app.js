@@ -300,24 +300,27 @@ function recalc() {
     html += `<div class="rc${isW ? ' winner' : ''}">
       ${isW ? '<div class="win-tag">BEST</div>' : ''}
       <div class="rc-steps">${p.steps.map((s, si) => (si > 0 ? '<span class="arr">→</span>' : '') + pillHtml(s)).join('')}</div>
-      <div class="rc-num">${out.toLocaleString('en-US', { maximumFractionDigits: 2 })}<span class="rc-cur">${NODE_LABEL[to]}</span></div>
-      <div class="bar-track"><div class="bar-fill${isW ? '' : ' lo'}" style="width:${barW.toFixed(1)}%"></div></div>
+      <div class="rc-num-row">
+        <span class="rc-num">${out.toLocaleString('en-US', { maximumFractionDigits: 2 })}</span>
+        <span class="rc-cur">${NODE_LABEL[to]}</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill ${isW ? 'best' : 'lo'}" style="width:${barW.toFixed(1)}%"></div></div>
       <div class="rc-diff ${isW ? 'plus' : 'minus'}">${
         isW
-          ? '✓ best'
+          ? '✓ best route'
           : diff.toFixed(2) + '% · −' + Math.abs(out - amount * bestRate).toLocaleString('en-US', { maximumFractionDigits: 2 })
       }</div>
       <div class="breakdown">${p.edgeLabels.map(e => `<div class="brow">
-        <span>${NODE_LABEL[e.from]}→${NODE_LABEL[e.to]}</span>
+        <span>${NODE_LABEL[e.from]} → ${NODE_LABEL[e.to]}</span>
         <span class="bmethod">${e.label}</span>
-        <span>×${e.rate.toFixed(4)}</span>
+        <span class="brate">×${e.rate.toFixed(4)}</span>
       </div>`).join('')}</div>
       <button class="ghost sm" onclick='logRoute(${JSON.stringify({
         amount, from, to,
         steps: p.steps,
         result: out,
         label: p.edgeLabels.map(e => e.label).join(' → '),
-      })}, this)' style="margin-top:4px;align-self:flex-start">Log</button>
+      })}, this)' style="margin-top:2px;align-self:flex-start">Log</button>
     </div>`;
   });
 
